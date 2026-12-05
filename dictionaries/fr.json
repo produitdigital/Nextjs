@@ -82,12 +82,12 @@
     "accounting_software": "Logiciels comptables",
 "accounting_software_items": [
   "Xero",
-  "Odoo",
   "QuickBooks",
   "Zoho Books",
+  "ERP Navision",
   "Sage 100",
-  "Navision",
-  "Sage Saari"
+  "Sage Saari",
+  "Odoo"
 ],
     "google_workspace": "Google Workspace",
     "google_workspace_items": ["Gmail, Google Sheets, Drive, Calendar"],
