@@ -151,11 +151,57 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">{dict.about?.title}</h2>
               <p className="text-gray-700 mb-4">{dict.about?.description}</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div><h4 className="font-semibold text-primary">{dict.about?.pack_office}</h4><p className="text-gray-600">{dict.about?.pack_office_items?.join(", ")}</p></div>
-                <div><h4 className="font-semibold text-primary">{dict.about?.accounting_software}</h4><p className="text-gray-600">{dict.about?.accounting_software_items?.join(", ")}</p></div>
-                <div><h4 className="font-semibold text-primary">{dict.about?.google_workspace}</h4><p className="text-gray-600">{dict.about?.google_workspace_items?.join(", ")}</p></div>
-                <div><h4 className="font-semibold text-primary">{dict.about?.other_tools}</h4><p className="text-gray-600">{dict.about?.other_tools_items?.join(", ")}</p></div>
-              </div>
+
+  {/* ACCOUNTING SOFTWARE - PREMIER */}
+  <div>
+    <h4 className="font-semibold text-primary">
+      {dict.about?.accounting_software}
+    </h4>
+    <div className="flex flex-wrap gap-2 mt-2">
+      {dict.about?.accounting_software_items?.map(
+        (software: string) => (
+          <span
+            key={software}
+            className="bg-indigo-50 text-indigo-700 px-3 py-2 rounded-lg text-sm font-medium border border-indigo-100"
+          >
+            {software}
+          </span>
+        )
+      )}
+    </div>
+  </div>
+
+  {/* PACK OFFICE */}
+  <div>
+    <h4 className="font-semibold text-primary">
+      {dict.about?.pack_office}
+    </h4>
+    <p className="text-gray-600">
+      {dict.about?.pack_office_items?.join(", ")}
+    </p>
+  </div>
+
+  {/* GOOGLE WORKSPACE */}
+  <div>
+    <h4 className="font-semibold text-primary">
+      {dict.about?.google_workspace}
+    </h4>
+    <p className="text-gray-600">
+      {dict.about?.google_workspace_items?.join(", ")}
+    </p>
+  </div>
+
+  {/* OTHER TOOLS */}
+  <div>
+    <h4 className="font-semibold text-primary">
+      {dict.about?.other_tools}
+    </h4>
+    <p className="text-gray-600">
+      {dict.about?.other_tools_items?.join(", ")}
+    </p>
+  </div>
+
+</div>
               <p className="text-gray-700 mt-4 italic">{dict.about?.goal}</p>
             </div>
           </div>
