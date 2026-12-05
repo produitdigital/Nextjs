@@ -80,7 +80,15 @@
     "pack_office": "Office Pack",
     "pack_office_items": ["Word, Excel, PowerPoint, Access, Outlook"],
     "accounting_software": "Accounting Software",
-    "accounting_software_items": ["QuickBooks, ZohoBooks, Sage 100, Navision, Sage Saari"],
+"accounting_software_items": [
+  "Xero",
+  "Odoo",
+  "QuickBooks",
+  "Zoho Books",
+  "Sage 100",
+  "Navision",
+  "Sage Saari"
+],
     "google_workspace": "Google Workspace",
     "google_workspace_items": ["Gmail, Google Sheets, Drive, Calendar"],
     "other_tools": "Other Tools",
