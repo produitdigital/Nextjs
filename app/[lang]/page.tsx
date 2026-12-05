@@ -213,43 +213,62 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
           <p className="text-gray-700">{dict.security?.description}</p>
         </section>
 
-        {/* TESTIMONIALS */}
-        <section>
-          <div className="text-center mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900">⭐ {dict.testimonials?.title}</h2>
-            <p className="text-gray-600">{dict.testimonials?.subtitle}</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {(dict.testimonials?.cards || []).map((testimonial: any, i: number) => (
-              <div key={i} className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-                <div className="text-4xl text-primary mb-2">"</div>
-                <p className="text-gray-700 mb-4">{testimonial.text}</p>
-                <div className="border-t pt-3 flex items-center gap-3">
-
-  {/* CLIENT AVATAR */}
-  <div className="w-11 h-11 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm shrink-0">
-    {testimonial.client
-      .split(" ")
-      .map((word: string) => word[0])
-      .join("")
-      .slice(0, 2)
-      .toUpperCase()}
-  </div>
-
-  {/* CLIENT INFORMATION */}
-  <div>
-    <p className="font-semibold text-gray-900">
-      {testimonial.client}
-    </p>
-    <p className="text-sm text-gray-500">
-      {testimonial.role}
+        
+{/* TESTIMONIALS */}
+<section>
+  <div className="text-center mb-8">
+    <h2 className="text-2xl md:text-3xl font-bold text-gray-900">
+      ⭐ {dict.testimonials?.title}
+    </h2>
+    <p className="text-gray-600">
+      {dict.testimonials?.subtitle}
     </p>
   </div>
 
-</div>
-            ))}
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+    {(dict.testimonials?.cards || []).map(
+      (testimonial: any, i: number) => (
+        <div
+          key={i}
+          className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition"
+        >
+          <div className="text-4xl text-primary mb-2">"</div>
+
+          <p className="text-gray-700 mb-4">
+            {testimonial.text}
+          </p>
+
+          {/* CLIENT INFORMATION + AVATAR */}
+          <div className="border-t pt-3 flex items-center gap-3">
+
+            {/* CLIENT AVATAR */}
+            <div className="w-11 h-11 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm shrink-0">
+              {testimonial.client
+                ?.split(" ")
+                .map((word: string) => word[0])
+                .join("")
+                .slice(0, 2)
+                .toUpperCase()}
+            </div>
+
+            {/* CLIENT NAME */}
+            <div>
+              <p className="font-semibold text-gray-900">
+                {testimonial.client}
+              </p>
+
+              <p className="text-sm text-gray-500">
+                {testimonial.role}
+              </p>
+            </div>
+
           </div>
-        </section>
+        </div>
+      )
+    )}
+  </div>
+</section>
+
       </main>
     </>
   );
