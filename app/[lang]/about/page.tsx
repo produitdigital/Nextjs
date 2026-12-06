@@ -82,7 +82,7 @@ export default async function AboutPage({ params }: PageProps) {
       packOffice: "Pack Office",
       packOfficeText: "Word, Excel, PowerPoint, Access, Outlook",
       logicielsComptables: "Logiciels comptables",
-      logicielsComptablesText: "QuickBooks, ZohoBooks, Sage 100, Navision, Sage Saari",
+      logicielsComptablesText: "Xero, QuickBooks, Zoho Books, ERP Navision, Sage 100, Sage Saari, Odoo",
       googleWorkspace: "Google Workspace",
       googleWorkspaceText: "Gmail, Drive, Calendar, Sheets",
       autresOutils: "Autres outils",
@@ -115,7 +115,7 @@ export default async function AboutPage({ params }: PageProps) {
       packOffice: "Office Pack",
       packOfficeText: "Word, Excel, PowerPoint, Access, Outlook",
       logicielsComptables: "Accounting Software",
-      logicielsComptablesText: "QuickBooks, ZohoBooks, Sage 100, Navision, Sage Saari",
+      logicielsComptablesText: "Xero, QuickBooks, Zoho Books, ERP Navision, Sage 100, Sage Saari, Odoo",
       googleWorkspace: "Google Workspace",
       googleWorkspaceText: "Gmail, Drive, Calendar, Sheets",
       autresOutils: "Other Tools",
@@ -193,9 +193,29 @@ export default async function AboutPage({ params }: PageProps) {
               <p className="text-gray-600">{t.packOfficeText}</p>
             </div>
             <div className="rounded-xl border border-gray-100 bg-white p-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-              <h3 className="mb-2 text-lg font-semibold text-primary">{t.logicielsComptables}</h3>
-              <p className="text-gray-600">{t.logicielsComptablesText}</p>
-            </div>
+  <h3 className="mb-3 text-lg font-semibold text-primary">
+    {t.logicielsComptables}
+  </h3>
+
+  <div className="flex flex-wrap justify-center gap-2">
+    {[
+      "Xero",
+      "QuickBooks",
+      "Zoho Books",
+      "ERP Navision",
+      "Sage 100",
+      "Sage Saari",
+      "Odoo",
+    ].map((software) => (
+      <span
+        key={software}
+        className="rounded-xl border border-indigo-100 bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700"
+      >
+        {software}
+      </span>
+    ))}
+  </div>
+</div>
             <div className="rounded-xl border border-gray-100 bg-white p-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
               <h3 className="mb-2 text-lg font-semibold text-primary">{t.googleWorkspace}</h3>
               <p className="text-gray-600">{t.googleWorkspaceText}</p>
