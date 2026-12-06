@@ -188,10 +188,7 @@ export default async function AboutPage({ params }: PageProps) {
         <div className="mb-8">
           <h2 className="mb-6 text-center text-2xl font-bold text-gray-800 md:text-3xl">{t.competencesTitle}</h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-gray-100 bg-white p-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-              <h3 className="mb-2 text-lg font-semibold text-primary">{t.packOffice}</h3>
-              <p className="text-gray-600">{t.packOfficeText}</p>
-            </div>
+            
             <div className="rounded-xl border border-gray-100 bg-white p-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
   <h3 className="mb-3 text-lg font-semibold text-primary">
     {t.logicielsComptables}
@@ -215,6 +212,12 @@ export default async function AboutPage({ params }: PageProps) {
       </span>
     ))}
   </div>
+</div>
+            <div className="rounded-xl border border-gray-100 bg-white p-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+  <h3 className="mb-2 text-lg font-semibold text-primary">
+    {t.packOffice}
+  </h3>
+  <p className="text-gray-600">{t.packOfficeText}</p>
 </div>
             <div className="rounded-xl border border-gray-100 bg-white p-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
               <h3 className="mb-2 text-lg font-semibold text-primary">{t.googleWorkspace}</h3>
