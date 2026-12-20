@@ -1,298 +1,571 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import Script from "next/script";
 import { Metadata } from "next";
-import { getDictionary } from "@/lib/get-dictionary";
 
 interface PageProps {
   params: Promise<{ lang: string }>;
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+const SITE_URL = "https://virtuel-compta.vercel.app";
+const IMAGE_URL = `${SITE_URL}/images/about.webp`;
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { lang } = await params;
+  const isEnglish = lang === "en";
+
+  const title = isEnglish
+    ? "About | Virtual Accounting Assistant"
+    : "À Propos | Assistant Virtuel Comptable";
+
+  const description = isEnglish
+    ? "Discover my background, accounting skills and digital tools for supporting SMEs and entrepreneurs."
+    : "Découvrez mon parcours, mes compétences comptables et mes outils pour accompagner les PME et entrepreneurs.";
 
   return {
-    title: lang === "fr"
-      ? "À Propos | Assistant Virtuel en Comptabilité Professionnel"
-      : "About | Professional Virtual Accounting Assistant",
-    description: lang === "fr"
-      ? "Découvrez mon parcours en comptabilité, mes compétences et mon expertise en gestion financière pour PME et entrepreneurs."
-      : "Discover my background in accounting, my skills and my expertise in financial management for SMEs and entrepreneurs.",
+    title,
+    description,
     robots: "index, follow",
-    authors: [{ name: "Assistant Virtuel Comptabilité" }],
+    authors: [{ name: "Virtuel Comptable" }],
+
     alternates: {
-      canonical: `https://virtuel-compta.vercel.app/${lang}/about`,
+      canonical: `${SITE_URL}/${lang}/about`,
       languages: {
-        fr: "https://virtuel-compta.vercel.app/fr/about",
-        en: "https://virtuel-compta.vercel.app/en/about",
+        fr: `${SITE_URL}/fr/about`,
+        en: `${SITE_URL}/en/about`,
       },
     },
+
     openGraph: {
-      title: lang === "fr"
-        ? "À Propos | Assistant Virtuel Comptabilité"
-        : "About | Virtual Accounting Assistant",
-      description: lang === "fr"
-        ? "Parcours professionnel et expertise en comptabilité et gestion financière."
-        : "Professional background and expertise in accounting and financial management.",
-      url: `https://virtuel-compta.vercel.app/${lang}/about`,
+      title,
+      description,
+      url: `${SITE_URL}/${lang}/about`,
       type: "website",
       siteName: "Virtuel Comptable",
-      locale: lang === "fr" ? "fr_FR" : "en_US",
+      locale: isEnglish ? "en_US" : "fr_FR",
       images: [
         {
-          url: "https://virtuel-compta.vercel.app/images/profil.webp",
+          url: IMAGE_URL,
           width: 800,
-          height: 600,
-          alt: lang === "fr"
-            ? "Assistant virtuel comptable professionnel"
-            : "Professional virtual accounting assistant",
+          height: 1000,
+          alt: isEnglish
+            ? "Professional accounting assistant portrait"
+            : "Portrait professionnel d'assistant comptable",
         },
       ],
     },
+
     twitter: {
       card: "summary_large_image",
-      title: lang === "fr"
-        ? "À Propos | Assistant Virtuel Comptabilité"
-        : "About | Virtual Accounting Assistant",
-      description: lang === "fr"
-        ? "Expert en comptabilité et gestion financière à distance."
-        : "Expert in remote accounting and financial management.",
-      images: ["https://virtuel-compta.vercel.app/images/profil.webp"],
+      title,
+      description,
+      images: [IMAGE_URL],
     },
   };
 }
 
 export default async function AboutPage({ params }: PageProps) {
   const { lang } = await params;
-  const dict = await getDictionary(lang);
+  const locale = lang === "en" ? "en" : "fr";
+  const isEnglish = locale === "en";
 
-  // Textes selon la langue
-  const texts = {
+  const t = {
     fr: {
-      title: "À Propos de Moi",
-      subtitle: "Assistant virtuel spécialisé en comptabilité et gestion financière pour entreprises et PME.",
-      navHome: "Accueil",
-      navServices: "Services",
-      navBlog: "Blog",
-      navContact: "Contact",
-      parcoursTitle: "🎓 Mon Parcours",
-      parcoursText1: "Licence en gestion et Master I en finance et comptabilité de l'Université Andrainjato Fianarantsoa.",
-      parcoursText2: "J'accompagne les entreprises dans la gestion financière, la comptabilité et l'optimisation administrative.",
-      competencesTitle: "⚙️ Mes Compétences",
-      packOffice: "Pack Office",
-      packOfficeText: "Word, Excel, PowerPoint, Access, Outlook",
-      logicielsComptables: "Logiciels comptables",
-      logicielsComptablesText: "Xero, QuickBooks, Zoho Books, ERP Navision, Sage 100, Sage Saari, Odoo",
-      googleWorkspace: "Google Workspace",
-      googleWorkspaceText: "Gmail, Drive, Calendar, Sheets",
-      autresOutils: "Autres outils",
-      autresOutilsText: "Canva, Trello, Notion",
-      servicesTitle: "💼 Mes Services",
-      servicesList: ["Tenue de livre", "Rapprochement bancaire", "Pré-comptabilité"],
-      missionTitle: "🚀 Ma Mission",
-      missionText1: "Simplifier la gestion financière des entreprises grâce à des services comptables fiables et professionnels à distance.",
-      missionText2: "Permettre aux entrepreneurs de se concentrer sur leur croissance.",
-      valeurTitle: "⭐ Valeur ajoutée",
-      valeurText: "Travail professionnel, rigoureux et adapté aux besoins des PME et entrepreneurs.",
-      ctaTitle: "📩 Travaillons ensemble",
-      ctaText: "Besoin d'un assistant comptable fiable ? Contactez-moi dès maintenant.",
+      label: "VIRTUEL COMPTABLE",
+      title: "À propos de moi",
+      subtitle:
+        "Votre partenaire en assistance comptable et administrative.",
+      intro:
+        "J'accompagne les PME et les entrepreneurs dans leurs tâches comptables et administratives grâce à des services à distance fiables et organisés.",
+      button: "Découvrir mes services",
+      parcours: "Mon parcours",
+      formation: "Formation",
+      formationText:
+        "Licence en Gestion et Master I en Finance et Comptabilité à l'Université Andrainjato de Fianarantsoa.",
+      experience: "Expérience professionnelle",
+      experienceText:
+        "Expérience en comptabilité et services administratifs, avec un intérêt particulier pour la gestion financière des entreprises.",
+      competences: "Mes compétences et outils",
+      accounting: "Logiciels comptables",
+      office: "Pack Office",
+      officeText: "Word, Excel, PowerPoint, Access et Outlook.",
+      google: "Google Workspace",
+      googleText: "Gmail, Drive, Calendar et Sheets.",
+      other: "Autres outils",
+      otherText: "Canva, Trello et Notion.",
+      software:
+        "Xero, QuickBooks, Zoho Books, Navision, Sage 100, Sage Saari et Odoo.",
+      services: "Mes services",
+      serviceList: [
+        "Tenue de livres",
+        "Rapprochement bancaire",
+        "Pré-comptabilité",
+        "Gestion des factures",
+        "Support clients et fournisseurs",
+      ],
+      mission: "Ma mission",
+      missionText:
+        "Simplifier la gestion comptable et administrative des entreprises grâce à un accompagnement à distance fiable, organisé et professionnel.",
+      missionText2:
+        "Vous permettre de consacrer davantage de temps au développement de votre activité.",
+      values: "Mes valeurs",
+      value1: "Rigueur",
+      value2: "Fiabilité",
+      value3: "Confidentialité",
+      value4: "Organisation",
+      value5: "Engagement",
+      ctaTitle: "Travaillons ensemble",
+      ctaText:
+        "Vous recherchez un accompagnement comptable et administratif adapté à votre activité ? Parlons de votre projet.",
       ctaButton: "Me contacter",
-      contactTitle: "📞 Contact rapide",
-      email: "Email :",
-      phone: "Téléphone :",
+      contact: "Contact rapide",
+      email: "Email",
+      phone: "Téléphone",
+      imageAlt: "Portrait professionnel de votre assistant virtuel comptable",
     },
+
     en: {
+      label: "VIRTUEL COMPTABLE",
       title: "About Me",
-      subtitle: "Virtual assistant specialized in accounting and financial management for businesses and SMEs.",
-      navHome: "Home",
-      navServices: "Services",
-      navBlog: "Blog",
-      navContact: "Contact",
-      parcoursTitle: "🎓 My Background",
-      parcoursText1: "Bachelor's degree in Management and Master I in Finance and Accounting from Andrainjato Fianarantsoa University.",
-      parcoursText2: "I support companies in financial management, accounting and administrative optimization.",
-      competencesTitle: "⚙️ My Skills",
-      packOffice: "Office Pack",
-      packOfficeText: "Word, Excel, PowerPoint, Access, Outlook",
-      logicielsComptables: "Accounting Software",
-      logicielsComptablesText: "Xero, QuickBooks, Zoho Books, ERP Navision, Sage 100, Sage Saari, Odoo",
-      googleWorkspace: "Google Workspace",
-      googleWorkspaceText: "Gmail, Drive, Calendar, Sheets",
-      autresOutils: "Other Tools",
-      autresOutilsText: "Canva, Trello, Notion",
-      servicesTitle: "💼 My Services",
-      servicesList: ["Bookkeeping", "Bank reconciliation", "Pre-accounting"],
-      missionTitle: "🚀 My Mission",
-      missionText1: "Simplify the financial management of companies through reliable and professional remote accounting services.",
-      missionText2: "Allow entrepreneurs to focus on their growth.",
-      valeurTitle: "⭐ Added value",
-      valeurText: "Professional, rigorous work adapted to the needs of SMEs and entrepreneurs.",
-      ctaTitle: "📩 Let's work together",
-      ctaText: "Need a reliable accounting assistant? Contact me now.",
-      ctaButton: "Contact me",
-      contactTitle: "📞 Quick contact",
-      email: "Email:",
-      phone: "Phone:",
+      subtitle:
+        "Your partner in accounting and administrative support.",
+      intro:
+        "I support SMEs and entrepreneurs with their accounting and administrative tasks through reliable and well-organized remote services.",
+      button: "Discover my services",
+      parcours: "My Background",
+      formation: "Education",
+      formationText:
+        "Bachelor's degree in Management and first year of Master's studies in Finance and Accounting at Andrainjato University, Fianarantsoa.",
+      experience: "Professional Experience",
+      experienceText:
+        "Experience in accounting and administrative services, with a particular interest in business financial management.",
+      competences: "My Skills and Tools",
+      accounting: "Accounting Software",
+      office: "Microsoft Office",
+      officeText: "Word, Excel, PowerPoint, Access and Outlook.",
+      google: "Google Workspace",
+      googleText: "Gmail, Drive, Calendar and Sheets.",
+      other: "Other Tools",
+      otherText: "Canva, Trello and Notion.",
+      software:
+        "Xero, QuickBooks, Zoho Books, Navision, Sage 100, Sage Saari and Odoo.",
+      services: "My Services",
+      serviceList: [
+        "Bookkeeping",
+        "Bank Reconciliation",
+        "Pre-accounting",
+        "Invoice Management",
+        "Customer and Supplier Support",
+      ],
+      mission: "My Mission",
+      missionText:
+        "To simplify business accounting and administrative management through reliable, organized and professional remote support.",
+      missionText2:
+        "To help you dedicate more time to growing your business.",
+      values: "My Values",
+      value1: "Accuracy",
+      value2: "Reliability",
+      value3: "Confidentiality",
+      value4: "Organization",
+      value5: "Commitment",
+      ctaTitle: "Let's Work Together",
+      ctaText:
+        "Looking for accounting and administrative support tailored to your business? Let's discuss your project.",
+      ctaButton: "Contact Me",
+      contact: "Quick Contact",
+      email: "Email",
+      phone: "Phone",
+      imageAlt: "Professional portrait of your virtual accounting assistant",
     },
+  }[locale];
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Virtuel Comptable",
+    jobTitle: isEnglish
+      ? "Virtual Accounting Assistant"
+      : "Assistant Virtuel Comptable",
+    description: t.subtitle,
+    url: `${SITE_URL}/${locale}/about`,
+    image: IMAGE_URL,
+    knowsAbout: [
+      "Accounting",
+      "Bookkeeping",
+      "Bank Reconciliation",
+      "Financial Management",
+      "Administrative Support",
+    ],
   };
 
-  const t = texts[lang as "fr" | "en"] || texts.fr;
+  const services = [
+    {
+      fr: "Tenue de livres",
+      en: "Bookkeeping",
+      icon: "📊",
+    },
+    {
+      fr: "Rapprochement bancaire",
+      en: "Bank Reconciliation",
+      icon: "🏦",
+    },
+    {
+      fr: "Pré-comptabilité",
+      en: "Pre-accounting",
+      icon: "📁",
+    },
+    {
+      fr: "Gestion des factures",
+      en: "Invoice Management",
+      icon: "🧾",
+    },
+    {
+      fr: "Support clients et fournisseurs",
+      en: "Customer and Supplier Support",
+      icon: "🤝",
+    },
+  ];
+
+  const values = [
+    { title: t.value1, icon: "✓" },
+    { title: t.value2, icon: "✓" },
+    { title: t.value3, icon: "✓" },
+    { title: t.value4, icon: "✓" },
+    { title: t.value5, icon: "✓" },
+  ];
 
   return (
     <>
-      {/* Schema.org Person */}
       <Script
         id="schema-about"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Person",
-            name: "Assistant Virtuel Comptable",
-            jobTitle: lang === "fr" ? "Assistant Virtuel en Comptabilité" : "Virtual Accounting Assistant",
-            description: t.subtitle,
-            url: `https://virtuel-comptable.web.app/${lang}/about`,
-            sameAs: [],
-          }),
+          __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
         }}
       />
 
-      <main className="mx-auto max-w-6xl px-4 py-8 md:py-12">
-        {/* Header Section */}
-        <header className="mb-12 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50 p-6 text-center md:p-8">
-          <div className="mx-auto max-w-3xl">
-            <div className="mb-6 flex justify-center">
-              <Image
-                src="/images/about.webp"
-                alt={t.title}
-                width={800}
-                height={600}
-                className="rounded-xl shadow-md"
-              />
-            </div>
-            <h1 className="mb-3 text-3xl font-extrabold text-gray-900 md:text-4xl">{t.title}</h1>
-            <p className="mb-6 text-lg text-gray-600">{t.subtitle}</p>
-          </div>
-        </header>
+      <main className="min-h-screen bg-white text-slate-800">
 
-        {/* Parcours Section */}
-        <div className="mb-8 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm md:p-8">
+        {/* HERO SECTION */}
+        <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50">
+          <div className="mx-auto max-w-6xl px-4 py-12 md:px-8 md:py-20">
+
+            <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14">
+
+              {/* Portrait */}
+              <div className="relative mx-auto w-full max-w-md">
+                <div className="absolute -inset-3 rounded-3xl bg-blue-900/10 blur-2xl" />
+
+                <div className="relative overflow-hidden rounded-3xl border border-slate-100 bg-white p-2 shadow-xl">
+                  <Image
+                    src="/images/about.webp"
+                    alt={t.imageAlt}
+                    width={800}
+                    height={1000}
+                    priority
+                    sizes="(max-width: 768px) 90vw, 450px"
+                    className="h-auto w-full rounded-2xl object-cover"
+                  />
+                </div>
+              </div>
+
+              {/* Introduction */}
+              <div className="text-center md:text-left">
+
+                <span className="mb-5 inline-block rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-bold tracking-widest text-blue-900">
+                  {t.label}
+                </span>
+
+                <h1 className="mb-5 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-5xl">
+                  {t.title}
+                </h1>
+
+                <h2 className="mb-5 text-xl font-semibold leading-relaxed text-blue-900 md:text-2xl">
+                  {t.subtitle}
+                </h2>
+
+                <p className="mb-8 text-base leading-8 text-slate-600">
+                  {t.intro}
+                </p>
+
+                <Link
+                  href={`/${locale}/services`}
+                  className="inline-flex items-center justify-center rounded-full bg-blue-900 px-8 py-4 font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-blue-800"
+                >
+                  {t.button}
+                  <span className="ml-2" aria-hidden="true">→</span>
+                </Link>
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* BACKGROUND / EDUCATION */}
+        <section className="mx-auto max-w-6xl px-4 py-16 md:px-8">
+
+          <div className="mb-10 text-center">
+            <span className="text-sm font-bold uppercase tracking-widest text-blue-700">
+              {t.label}
+            </span>
+
+            <h2 className="mt-3 text-3xl font-extrabold text-slate-900 md:text-4xl">
+              {t.parcours}
+            </h2>
+
+            <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-blue-800" />
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+
+            <div className="rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-2xl">
+                🎓
+              </div>
+
+              <h3 className="mb-3 text-xl font-bold text-blue-900">
+                {t.formation}
+              </h3>
+
+              <p className="leading-7 text-slate-600">
+                {t.formationText}
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-2xl">
+                💼
+              </div>
+
+              <h3 className="mb-3 text-xl font-bold text-blue-900">
+                {t.experience}
+              </h3>
+
+              <p className="leading-7 text-slate-600">
+                {t.experienceText}
+              </p>
+            </div>
+
+          </div>
+        </section>
+
+        {/* SKILLS */}
+        <section className="bg-slate-50 py-16">
+          <div className="mx-auto max-w-6xl px-4 md:px-8">
+
+            <div className="mb-10 text-center">
+              <h2 className="text-3xl font-extrabold text-slate-900 md:text-4xl">
+                {t.competences}
+              </h2>
+              <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-blue-800" />
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+              <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                <div className="mb-4 text-3xl">📊</div>
+                <h3 className="mb-4 font-bold text-blue-900">
+                  {t.accounting}
+                </h3>
+
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    "Xero",
+                    "QuickBooks",
+                    "Zoho Books",
+                    "Navision",
+                    "Sage 100",
+                    "Sage Saari",
+                    "Odoo",
+                  ].map((software) => (
+                    <span
+                      key={software}
+                      className="rounded-lg border border-blue-100 bg-blue-50 px-2.5 py-1.5 text-xs font-medium text-blue-900"
+                    >
+                      {software}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                <div className="mb-4 text-3xl">💻</div>
+                <h3 className="mb-3 font-bold text-blue-900">
+                  {t.office}
+                </h3>
+                <p className="text-sm leading-7 text-slate-600">
+                  {t.officeText}
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                <div className="mb-4 text-3xl">☁️</div>
+                <h3 className="mb-3 font-bold text-blue-900">
+                  {t.google}
+                </h3>
+                <p className="text-sm leading-7 text-slate-600">
+                  {t.googleText}
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                <div className="mb-4 text-3xl">🛠️</div>
+                <h3 className="mb-3 font-bold text-blue-900">
+                  {t.other}
+                </h3>
+                <p className="text-sm leading-7 text-slate-600">
+                  {t.otherText}
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+        {/* SERVICES */}
+        <section className="mx-auto max-w-6xl px-4 py-16 md:px-8">
+
+          <div className="mb-10 text-center">
+            <h2 className="text-3xl font-extrabold text-slate-900 md:text-4xl">
+              {t.services}
+            </h2>
+            <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-blue-800" />
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-4">
+            {services.map((service) => (
+              <div
+                key={service.en}
+                className="flex items-center gap-3 rounded-xl border border-blue-100 bg-white px-5 py-4 shadow-sm transition hover:border-blue-300 hover:shadow-md"
+              >
+                <span className="text-xl" aria-hidden="true">
+                  {service.icon}
+                </span>
+                <span className="text-sm font-semibold text-slate-700">
+                  {isEnglish ? service.en : service.fr}
+                </span>
+              </div>
+            ))}
+          </div>
+
+        </section>
+
+        {/* MISSION */}
+        <section className="bg-blue-950 py-16 text-white">
+          <div className="mx-auto max-w-4xl px-4 text-center md:px-8">
+
+            <div className="mb-5 text-4xl">🎯</div>
+
+            <h2 className="mb-6 text-3xl font-extrabold md:text-4xl">
+              {t.mission}
+            </h2>
+
+            <p className="mb-4 text-base leading-8 text-blue-100 md:text-lg">
+              {t.missionText}
+            </p>
+
+            <p className="text-base leading-8 text-blue-200">
+              {t.missionText2}
+            </p>
+
+          </div>
+        </section>
+
+        {/* VALUES */}
+        <section className="mx-auto max-w-6xl px-4 py-16 md:px-8">
+
+          <div className="mb-10 text-center">
+            <h2 className="text-3xl font-extrabold text-slate-900 md:text-4xl">
+              {t.values}
+            </h2>
+            <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-blue-800" />
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
+            {values.map((value) => (
+              <div
+                key={value.title}
+                className="rounded-xl border border-slate-100 bg-white p-5 text-center shadow-sm"
+              >
+                <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 font-bold text-blue-900">
+                  {value.icon}
+                </div>
+
+                <h3 className="text-sm font-semibold text-slate-700">
+                  {value.title}
+                </h3>
+              </div>
+            ))}
+          </div>
+
+        </section>
+
+        {/* CTA */}
+        <section className="bg-gradient-to-br from-blue-50 to-slate-100 px-4 py-16">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="mb-4 text-2xl font-bold text-gray-800 md:text-3xl">{t.parcoursTitle}</h2>
-            <p className="mb-2 text-gray-700">{t.parcoursText1}</p>
-            <p className="text-gray-700">{t.parcoursText2}</p>
-          </div>
-        </div>
 
-        {/* Compétences Section */}
-        <div className="mb-8">
-          <h2 className="mb-6 text-center text-2xl font-bold text-gray-800 md:text-3xl">{t.competencesTitle}</h2>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            
-            <div className="rounded-xl border border-gray-100 bg-white p-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-  <h3 className="mb-3 text-lg font-semibold text-primary">
-    {t.logicielsComptables}
-  </h3>
+            <h2 className="mb-5 text-3xl font-extrabold text-slate-900 md:text-4xl">
+              {t.ctaTitle}
+            </h2>
 
-  <div className="flex flex-wrap justify-center gap-2">
-    {[
-      "Xero",
-      "QuickBooks",
-      "Zoho Books",
-      "ERP Navision",
-      "Sage 100",
-      "Sage Saari",
-      "Odoo",
-    ].map((software) => (
-      <span
-        key={software}
-        className="rounded-xl border border-indigo-100 bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700"
-      >
-        {software}
-      </span>
-    ))}
-  </div>
-</div>
-            <div className="rounded-xl border border-gray-100 bg-white p-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-  <h3 className="mb-2 text-lg font-semibold text-primary">
-    {t.packOffice}
-  </h3>
-  <p className="text-gray-600">{t.packOfficeText}</p>
-</div>
-            <div className="rounded-xl border border-gray-100 bg-white p-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-              <h3 className="mb-2 text-lg font-semibold text-primary">{t.googleWorkspace}</h3>
-              <p className="text-gray-600">{t.googleWorkspaceText}</p>
-            </div>
-            <div className="rounded-xl border border-gray-100 bg-white p-4 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-              <h3 className="mb-2 text-lg font-semibold text-primary">{t.autresOutils}</h3>
-              <p className="text-gray-600">{t.autresOutilsText}</p>
-            </div>
-          </div>
-        </div>
+            <p className="mb-8 leading-8 text-slate-600">
+              {t.ctaText}
+            </p>
 
-        {/* Services Mini Section */}
-        <div className="mb-8 rounded-2xl bg-gray-50 p-6 text-center shadow-sm md:p-8">
-          <div className="mx-auto max-w-3xl">
-            <h2 className="mb-4 text-2xl font-bold text-gray-800 md:text-3xl">{t.servicesTitle}</h2>
-            <ul className="flex flex-wrap justify-center gap-3">
-              {t.servicesList.map((service, index) => (
-                <li key={index} className="rounded-full bg-gradient-to-r from-primary to-secondary px-4 py-2 text-sm font-medium text-white shadow-sm">
-                  {service}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        {/* Mission Section */}
-        <div className="mb-8 rounded-2xl border-l-8 border-primary bg-gradient-to-r from-gray-50 to-gray-100 p-6 md:p-8">
-          <div className="mx-auto max-w-3xl">
-            <h2 className="mb-3 text-2xl font-bold text-gray-800 md:text-3xl">{t.missionTitle}</h2>
-            <p className="mb-2 text-gray-700">{t.missionText1}</p>
-            <p className="text-gray-700">{t.missionText2}</p>
-          </div>
-        </div>
-
-        {/* Valeur ajoutée Section */}
-        <div className="mb-8 rounded-2xl border border-gray-100 bg-white p-6 text-center shadow-sm md:p-8">
-          <div className="mx-auto max-w-3xl">
-            <h2 className="mb-4 text-2xl font-bold text-gray-800 md:text-3xl">{t.valeurTitle}</h2>
-            <p className="text-gray-700">{t.valeurText}</p>
-          </div>
-        </div>
-
-        {/* CTA Section */}
-        <div className="mb-8 rounded-2xl bg-white p-6 text-center shadow-sm md:p-8">
-          <div className="mx-auto max-w-2xl">
-            <h2 className="mb-3 text-2xl font-bold text-gray-800 md:text-3xl">{t.ctaTitle}</h2>
-            <p className="mb-6 text-gray-600">{t.ctaText}</p>
             <Link
-              href={`/${lang}/contact`}
-              className="inline-block rounded-full bg-gradient-to-r from-primary to-secondary px-8 py-3 font-semibold text-white shadow-md transition hover:-translate-y-0.5"
+              href={`/${locale}/contact`}
+              className="inline-flex items-center justify-center rounded-full bg-blue-900 px-9 py-4 font-semibold text-white shadow-lg transition hover:-translate-y-1 hover:bg-blue-800"
             >
               {t.ctaButton}
+              <span className="ml-2" aria-hidden="true">→</span>
             </Link>
-          </div>
-        </div>
 
-        {/* Contact Info Section */}
-        <div className="rounded-2xl border border-gray-100 bg-gray-50 p-6 text-center md:p-8">
-          <div className="mx-auto max-w-md">
-            <h2 className="mb-4 text-2xl font-bold text-gray-800">{t.contactTitle}</h2>
-            <p className="mb-2 text-gray-700">
-              {t.email}{" "}
-              <a href="mailto:rjeantsioriniaina@gmail.com" className="text-primary transition hover:underline">
-                rjeantsioriniaina@gmail.com
-              </a>
-            </p>
-            <p className="text-gray-700">
-              {t.phone}{" "}
-              <a href="tel:+261380806430" className="text-primary transition hover:underline">
-                +261 38 08 064 30
-              </a>
-            </p>
           </div>
-        </div>
+        </section>
+
+        {/* CONTACT */}
+        <section className="mx-auto max-w-4xl px-4 py-14 md:px-8">
+
+          <div className="rounded-2xl border border-slate-100 bg-white p-7 text-center shadow-sm md:p-10">
+
+            <h2 className="mb-7 text-2xl font-extrabold text-slate-900">
+              {t.contact}
+            </h2>
+
+            <div className="flex flex-col items-center justify-center gap-5 sm:flex-row sm:gap-10">
+
+              <div>
+                <p className="mb-1 text-sm font-medium text-slate-500">
+                  {t.email}
+                </p>
+                <a
+                  href="mailto:rjeantsioriniaina@gmail.com"
+                  className="break-all font-semibold text-blue-900 hover:underline"
+                >
+                  rjeantsioriniaina@gmail.com
+                </a>
+              </div>
+
+              <div>
+                <p className="mb-1 text-sm font-medium text-slate-500">
+                  {t.phone}
+                </p>
+                <a
+                  href="tel:+261380806430"
+                  className="font-semibold text-blue-900 hover:underline"
+                >
+                  +261 38 08 064 30
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
       </main>
     </>
   );
