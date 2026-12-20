@@ -505,7 +505,7 @@ export default async function AboutPage({ params }: PageProps) {
         </section>
 
         {/* CTA */}
-        <section className="bg-gradient-to-br from-blue-50 to-slate-100 px-4 py-16">
+        <section className="bg-gradient-to-br from-violet-50 to-slate-100 px-4 py-16">
           <div className="mx-auto max-w-3xl text-center">
 
             <h2 className="mb-5 text-3xl font-extrabold text-slate-900 md:text-4xl">
@@ -518,7 +518,7 @@ export default async function AboutPage({ params }: PageProps) {
 
             <Link
               href={`/${locale}/contact`}
-              className="inline-flex items-center justify-center rounded-full bg-blue-900 px-9 py-4 font-semibold text-white shadow-lg transition hover:-translate-y-1 hover:bg-blue-800"
+              className="inline-flex items-center justify-center rounded-full bg-violet-600 px-9 py-4 font-semibold text-white shadow-lg transition hover:-translate-y-1 hover:bg-violet-700"
             >
               {t.ctaButton}
               <span className="ml-2" aria-hidden="true">→</span>
@@ -544,7 +544,7 @@ export default async function AboutPage({ params }: PageProps) {
                 </p>
                 <a
                   href="mailto:rjeantsioriniaina@gmail.com"
-                  className="break-all font-semibold text-blue-900 hover:underline"
+                  className="break-all font-semibold text-violet-700 hover:underline"
                 >
                   rjeantsioriniaina@gmail.com
                 </a>
