@@ -544,7 +544,7 @@ export default async function AboutPage({ params }: PageProps) {
                 </p>
                 <a
                   href="mailto:rjeantsioriniaina@gmail.com"
-                  className="break-all font-semibold text-violet-700 hover:underline"
+                  className="break-all font-semibold text-blue-900 hover:underline"
                 >
                   rjeantsioriniaina@gmail.com
                 </a>
