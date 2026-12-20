@@ -293,7 +293,7 @@ export default async function AboutPage({ params }: PageProps) {
 
                 <Link
                   href={`/${locale}/services`}
-                  className="inline-flex items-center justify-center rounded-full bg-blue-900 px-8 py-4 font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-blue-800"
+                  className="inline-flex items-center justify-center rounded-full bg-violet-600 px-8 py-4 font-semibold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-violet-700"
                 >
                   {t.button}
                   <span className="ml-2" aria-hidden="true">→</span>
